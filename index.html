@@ -6,25 +6,25 @@
 <title>Cinnamore — Checchi Café</title>
 <meta name="description" content="Cinnamore di Checchi Café: sei cinnamon roll uniti in una torta da circa 700 g. Preordina almeno 48 ore prima, ritiri e paghi € 28,00 in Via Corsica 225, Brescia.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 /* VOICE: festivo, diretto, da bancone di quartiere: poche parole, tanta fame.
    IDEA: il biglietto a righe che accompagna il Cinnamore, con l'equazione roll+roll+…=torta.
    PICTURE: la foto vera con le candeline, incorniciata dalle righe azzurre; l'equazione disegnata sotto il nome.
-   COLOUR and TYPE: azzurro #aadeff e bianco a righe, rosso #d01928 per tutto ciò che conta, crosta #6b2a12 per il testo lungo; Jost come la scritta del biglietto.
+   COLOUR and TYPE: azzurro #aadeff e bianco a righe, rosso #d01928 per tutto ciò che conta, crosta #6b2a12 per il testo lungo; Montserrat come la scritta del biglietto.
    LAYOUT: bande a righe a tutta larghezza in apertura e chiusura; al centro un compositore d'ordine a forma di scontrino. */
 :root{color-scheme:light;--az:#aadeff;--rosso:#d01928;--rosso2:#a8121f;--crosta:#6b2a12;--panna:#fff9f2;--riga:repeating-linear-gradient(180deg,var(--az) 0 16px,#fff 16px 32px)}
 *{box-sizing:border-box;min-width:0}
 html,body{overflow-x:clip}
 [hidden]{display:none!important}
-body{margin:0;background:#fff;color:var(--crosta);font:17px/1.55 Jost,system-ui,sans-serif}
+body{margin:0;background:#fff;color:var(--crosta);font:17px/1.55 Montserrat,system-ui,sans-serif}
 h1,h2,h3{color:var(--rosso);line-height:1.05;margin:0 0 .4em;text-wrap:balance;font-weight:800}
 h2{font-size:clamp(30px,5vw,46px)}
 p{margin:0 0 1em}
 a{color:var(--rosso)}
 .band{padding:clamp(36px,5vw,72px) max(5vw,16px)}
 .in{max-width:1180px;margin:0 auto}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:12px 26px;border-radius:999px;border:2px solid var(--rosso);background:var(--rosso);color:#fff;font:700 17px/1.2 Jost,sans-serif;text-decoration:none;cursor:pointer}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:12px 26px;border-radius:999px;border:2px solid var(--rosso);background:var(--rosso);color:#fff;font:700 17px/1.2 Montserrat,sans-serif;text-decoration:none;cursor:pointer}
 .btn:hover{background:var(--rosso2)}.btn.ghost{background:#fff;color:var(--rosso)}
 :focus-visible{outline:3px solid var(--rosso);outline-offset:3px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
@@ -57,8 +57,9 @@ html{scroll-behavior:smooth;scroll-padding-top:20px}
 .hero{background:var(--riga);padding-top:clamp(24px,4vw,56px)}
 .hero .in{display:grid;gap:clamp(22px,4vw,56px);align-items:center}
 .tag{background:#fff;border:2px solid var(--rosso);border-radius:22px;padding:clamp(20px,3vw,34px);box-shadow:0 18px 40px -24px rgba(107,42,18,.5)}
-.marchio{font:800 min(11vw,78px)/.9 Jost,sans-serif;color:var(--rosso);letter-spacing:.02em;margin:0}
+.marchio{font:800 min(9.6vw,72px)/.95 Montserrat,sans-serif;color:var(--rosso);letter-spacing:.02em;margin:0}
 .special{font-weight:600;color:var(--rosso);text-transform:uppercase;letter-spacing:.12em;font-size:13px;margin:6px 0 14px}
+.sei-roll{display:block;width:100%;max-width:440px;height:auto;margin:0 0 20px}
 .equaz{display:flex;align-items:center;flex-wrap:wrap;gap:2px 4px;color:var(--rosso);margin:0 0 20px;font-weight:800;font-size:18px}
 .equaz svg{width:clamp(30px,5vw,44px);height:auto;aspect-ratio:64/52}
 .equaz .uguale{margin-left:6px}
@@ -68,22 +69,20 @@ html{scroll-behavior:smooth;scroll-padding-top:20px}
 .prezzo span{font-size:15px}
 .foto-hero{margin:0;border:2px solid var(--rosso);border-radius:22px;overflow:hidden;aspect-ratio:1/1;background:var(--panna)}
 .foto-hero img{width:100%;height:100%;object-fit:cover;display:block}
-@media(min-width:860px){.hero .in{grid-template-columns:1.1fr .9fr}.hero{padding-bottom:72px}.hero .marchio{font-size:clamp(40px,5.4vw,78px)}}
+@media(min-width:860px){.hero .in{grid-template-columns:1.1fr .9fr}.hero{padding-bottom:72px}.hero .marchio{font-size:clamp(38px,4.7vw,68px)}}
 </style>
 <header class="band hero">
   <div class="in">
     <div class="tag">
       <p class="marchio">CINNAMORE</p>
       <p class="special">For your special days</p>
-      <div class="equaz" aria-label="Sei cinnamon roll fanno un Cinnamore">
-        <svg viewBox="0 0 64 52"><use href="#roll"/></svg>+<svg viewBox="0 0 64 52"><use href="#roll"/></svg>+<svg viewBox="0 0 64 52"><use href="#roll"/></svg>+<svg viewBox="0 0 64 52"><use href="#roll"/></svg>+<svg viewBox="0 0 64 52"><use href="#roll"/></svg>+<svg viewBox="0 0 64 52"><use href="#roll"/></svg><span class="uguale">= 1 torta</span>
-      </div>
+      <img class="sei-roll" src="img/sei-roll.png" width="805" height="97" alt="Sei cinnamon roll uniti con il segno più: roll + roll + roll + roll + roll + roll">
       <h1>Sei roll. Una torta. Zero coltelli.</h1>
       <p>Cinnamon roll ad alta idratazione, cotti stretti nella stessa teglia: ognuno si stacca con le mani, ognuno resta morbido al cuore. Lo impastiamo per te 48 ore prima e lo sforniamo la mattina del ritiro.</p>
       <div class="prezzo">
         <strong>€ 28,00</strong><span>circa 700 g · 4–6 persone<br>si paga al ritiro, niente carte ora</span>
       </div>
-      <p style="margin:22px 0 0"><a class="btn" href="#componi">Componi il tuo Cinnamore</a></p>
+      <p style="margin:22px 0 0"><a class="btn" href="#componi">Ordina il tuo Cinnamore</a></p>
     </div>
     <figure class="foto-hero">
       <img src="img/scatola-tavolo.jpg" alt="Cinnamore nella sua scatola kraft aperta, con il biglietto a righe appoggiato davanti, su un tavolo di legno al sole" fetchpriority="high">
@@ -94,7 +93,7 @@ html{scroll-behavior:smooth;scroll-padding-top:20px}
 <!-- ===== Occasioni ===== -->
 <style>
 .occ{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 22px}
-.occ button{min-height:48px;padding:10px 18px;border-radius:999px;border:2px solid var(--rosso);background:#fff;color:var(--rosso);font:600 16px Jost,sans-serif;cursor:pointer}
+.occ button{min-height:48px;padding:10px 18px;border-radius:999px;border:2px solid var(--rosso);background:#fff;color:var(--rosso);font:600 16px Montserrat,sans-serif;cursor:pointer}
 .occ button[aria-pressed="true"]{background:var(--rosso);color:#fff}
 .occ-testo{font-size:clamp(20px,2.6vw,26px);font-weight:500;color:var(--crosta);max-width:760px;min-height:3.2em}
 </style>
@@ -114,7 +113,7 @@ html{scroll-behavior:smooth;scroll-padding-top:20px}
 .scroller img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:18px;border:2px solid var(--rosso);display:block;background:#fff}
 .scroller figcaption{margin-top:8px;font-size:16px}
 .gal-nav{display:flex;gap:10px;justify-content:flex-end;margin-top:4px}
-.gal-nav button{width:48px;height:48px;border-radius:50%;border:2px solid var(--rosso);background:#fff;color:var(--rosso);font:700 22px Jost;cursor:pointer}
+.gal-nav button{width:48px;height:48px;border-radius:50%;border:2px solid var(--rosso);background:#fff;color:var(--rosso);font:700 22px Montserrat;cursor:pointer}
 </style>
 <section class="band gal" aria-labelledby="gal-t">
   <div class="in">
@@ -147,13 +146,13 @@ html{scroll-behavior:smooth;scroll-padding-top:20px}
 .fascia{cursor:pointer;position:relative}
 .fascia span{display:flex;align-items:center;justify-content:center;min-height:52px;border:2px solid var(--rosso);border-radius:14px;background:#fff;color:var(--rosso);font-weight:700;white-space:nowrap}
 .qta{display:inline-flex;border:2px solid var(--rosso);border-radius:999px;overflow:hidden}
-.qta button{width:54px;height:52px;border:0;background:#fff;color:var(--rosso);font:700 26px Jost;cursor:pointer}
+.qta button{width:54px;height:52px;border:0;background:#fff;color:var(--rosso);font:700 26px Montserrat;cursor:pointer}
 .qta button:disabled{opacity:.3}
-.qta output{width:56px;display:grid;place-items:center;font:800 22px Jost;color:var(--rosso);border-inline:2px solid var(--rosso);background:var(--panna)}
+.qta output{width:56px;display:grid;place-items:center;font:800 22px Montserrat;color:var(--rosso);border-inline:2px solid var(--rosso);background:var(--panna)}
 .extra{display:flex;gap:12px;align-items:flex-start;padding:14px;border:2px solid var(--rosso);border-radius:14px;margin-bottom:10px;cursor:pointer;background:#fff}
 .extra input[type=checkbox]{width:24px;height:24px;accent-color:var(--rosso);flex:none;margin-top:2px}
 .extra b{color:var(--rosso)}
-.campo{width:100%;min-height:52px;padding:12px 14px;border:2px solid var(--rosso);border-radius:14px;background:var(--panna);font:500 16px Jost,sans-serif;color:var(--crosta)}
+.campo{width:100%;min-height:52px;padding:12px 14px;border:2px solid var(--rosso);border-radius:14px;background:var(--panna);font:500 16px Montserrat,sans-serif;color:var(--crosta)}
 .campo:focus{outline:none;background:#fff;box-shadow:0 0 0 4px rgba(208,25,40,.2)}
 textarea.campo{min-height:84px;resize:vertical}
 .aiuto{font-size:14px;margin:6px 0 0}
@@ -183,7 +182,7 @@ textarea.campo{min-height:84px;resize:vertical}
 <section class="band comp" id="componi" aria-labelledby="comp-t">
   <div class="in">
     <form id="f" novalidate>
-      <h2 id="comp-t">Componi il tuo Cinnamore</h2>
+      <h2 id="comp-t">Ordina il tuo Cinnamore</h2>
       <p>Due minuti. Premi conferma e hai subito il codice ordine, qui e nella tua email. Niente carte: paghi al ritiro.</p>
       <p class="avviso-demo" id="demo" hidden>Anteprima: backend non ancora collegato, gli ordini sono simulati e non parte nessuna mail.</p>
 
