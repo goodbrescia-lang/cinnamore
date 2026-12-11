@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cinnamore — Checchi Café</title>
+<meta name="description" content="Cinnamore di Checchi Café: sei cinnamon roll uniti in una torta da circa 700 g. Preordina almeno 48 ore prima, ritiri e paghi € 28,00 in Via Corsica 225, Brescia.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: festivo, diretto, da bancone di quartiere: poche parole, tanta fame.
+   IDEA: il biglietto a righe che accompagna il Cinnamore, con l'equazione roll+roll+…=torta.
+   PICTURE: la foto vera con le candeline, incorniciata dalle righe azzurre; l'equazione disegnata sotto il nome.
+   COLOUR and TYPE: azzurro #aadeff e bianco a righe, rosso #d01928 per tutto ciò che conta, crosta #6b2a12 per il testo lungo; Montserrat come la scritta del biglietto.
+   LAYOUT: bande a righe a tutta larghezza in apertura e chiusura; al centro un compositore d'ordine a forma di scontrino. */
+:root{color-scheme:light;--az:#aadeff;--rosso:#d01928;--rosso2:#a8121f;--crosta:#6b2a12;--panna:#fff9f2;--riga:repeating-linear-gradient(180deg,var(--az) 0 16px,#fff 16px 32px)}
+*{box-sizing:border-box;min-width:0}
+html,body{overflow-x:clip}
+[hidden]{display:none!important}
+body{margin:0;background:#fff;color:var(--crosta);font:17px/1.55 Montserrat,system-ui,sans-serif}
+h1,h2,h3{color:var(--rosso);line-height:1.05;margin:0 0 .4em;text-wrap:balance;font-weight:800}
+h2{font-size:clamp(30px,5vw,46px)}
+p{margin:0 0 1em}
+a{color:var(--rosso)}
+.band{padding:clamp(36px,5vw,72px) max(5vw,16px)}
+.in{max-width:1180px;margin:0 auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:12px 26px;border-radius:999px;border:2px solid var(--rosso);background:var(--rosso);color:#fff;font:700 17px/1.2 Montserrat,sans-serif;text-decoration:none;cursor:pointer}
+.btn:hover{background:var(--rosso2)}.btn.ghost{background:#fff;color:var(--rosso)}
+:focus-visible{outline:3px solid var(--rosso);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+html{scroll-behavior:smooth;scroll-padding-top:20px}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="roll" viewBox="0 0 64 52">
+      <path d="M6 20v18c0 6 11 10 26 10s26-4 26-10V20" fill="#fff" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>
+      <ellipse cx="32" cy="20" rx="26" ry="14" fill="#fff" stroke="currentColor" stroke-width="3"/>
+      <path d="M32 20c3 0 4-3 1-4-5-1-9 3-6 7 4 5 14 2 14-5 0-8-13-11-20-5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+      <path d="M44 34c3 2 3 6 0 8" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="wa" viewBox="0 0 24 24"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.7-5.2A8.5 8.5 0 1 1 21 11.5z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></symbol>
+  </defs>
+</svg>
+
+<!-- ===== Nastro in alto ===== -->
+<style>
+.nastro{background:var(--rosso);color:#fff;text-align:center;font-weight:600;font-size:15px;padding:9px 16px}
+.nastro b{font-weight:800}
+</style>
+<div class="nastro" id="nastro">Preordini aperti dal 12 dicembre al 6 gennaio · massimo 10 Cinnamore al giorno</div>
+
+<!-- ===== Hero ===== -->
+<style>
+.hero{background:var(--riga);padding-top:clamp(24px,4vw,56px)}
+.hero .in{display:grid;gap:clamp(22px,4vw,56px);align-items:center}
+.tag{background:#fff;border:2px solid var(--rosso);border-radius:22px;padding:clamp(20px,3vw,34px);box-shadow:0 18px 40px -24px rgba(107,42,18,.5)}
+.marchio{font:800 min(9.6vw,72px)/.95 Montserrat,sans-serif;color:var(--rosso);letter-spacing:.02em;margin:0}
+.special{font-weight:600;color:var(--rosso);text-transform:uppercase;letter-spacing:.12em;font-size:13px;margin:6px 0 14px}
+.sei-roll{display:block;width:100%;max-width:440px;height:auto;margin:0 0 20px}
+.equaz{display:flex;align-items:center;flex-wrap:wrap;gap:2px 4px;color:var(--rosso);margin:0 0 20px;font-weight:800;font-size:18px}
+.equaz svg{width:clamp(30px,5vw,44px);height:auto;aspect-ratio:64/52}
+.equaz .uguale{margin-left:6px}
+.hero h1{font-size:clamp(26px,3.6vw,38px);margin-top:4px}
+.prezzo{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:18px}
+.prezzo strong{font-size:30px;color:var(--rosso);font-weight:800;white-space:nowrap}
+.prezzo span{font-size:15px}
+.foto-hero{margin:0;border:2px solid var(--rosso);border-radius:22px;overflow:hidden;aspect-ratio:1/1;background:var(--panna)}
+.foto-hero img{width:100%;height:100%;object-fit:cover;display:block}
+@media(min-width:860px){.hero .in{grid-template-columns:1.1fr .9fr}.hero{padding-bottom:72px}.hero .marchio{font-size:clamp(38px,4.7vw,68px)}}
+</style>
+<header class="band hero">
+  <div class="in">
+    <div class="tag">
+      <p class="marchio">CINNAMORE</p>
+      <p class="special">For your special days</p>
+      <img class="sei-roll" src="img/sei-roll.png" width="805" height="97" alt="Sei cinnamon roll uniti con il segno più: roll + roll + roll + roll + roll + roll">
+      <h1>Sei roll. Una torta. Zero coltelli.</h1>
+      <p>Cinnamon roll ad alta idratazione, cotti stretti nella stessa teglia: ognuno si stacca con le mani, ognuno resta morbido al cuore. Lo impastiamo per te 48 ore prima e lo sforniamo la mattina del ritiro.</p>
+      <div class="prezzo">
+        <strong>€ 28,00</strong><span>circa 700 g · 4–6 persone<br>si paga al ritiro, niente carte ora</span>
+      </div>
+      <p style="margin:22px 0 0"><a class="btn" href="#componi">Ordina il tuo Cinnamore</a></p>
+    </div>
+    <figure class="foto-hero">
+      <img src="img/scatola-tavolo.jpg" alt="Cinnamore nella sua scatola kraft aperta, con il biglietto a righe appoggiato davanti, su un tavolo di legno al sole" fetchpriority="high">
+    </figure>
+  </div>
+</header>
+
+<!-- ===== Occasioni ===== -->
+<style>
+.occ{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 22px}
+.occ button{min-height:48px;padding:10px 18px;border-radius:999px;border:2px solid var(--rosso);background:#fff;color:var(--rosso);font:600 16px Montserrat,sans-serif;cursor:pointer}
+.occ button[aria-pressed="true"]{background:var(--rosso);color:#fff}
+.occ-testo{font-size:clamp(20px,2.6vw,26px);font-weight:500;color:var(--crosta);max-width:760px;min-height:3.2em}
+</style>
+<section class="band" aria-labelledby="occ-t">
+  <div class="in">
+    <h2 id="occ-t">Per che giorno è?</h2>
+    <div class="occ" id="occ" role="group" aria-label="Scegli l'occasione"></div>
+    <p class="occ-testo" id="occ-testo" aria-live="polite"></p>
+  </div>
+</section>
+
+<!-- ===== Galleria ===== -->
+<style>
+.gal{background:var(--panna);border-block:2px solid var(--rosso)}
+.scroller{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 14px;scrollbar-width:thin}
+.scroller figure{flex:0 0 min(82%,420px);scroll-snap-align:start;margin:0}
+.scroller img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:18px;border:2px solid var(--rosso);display:block;background:#fff}
+.scroller figcaption{margin-top:8px;font-size:16px}
+.gal-nav{display:flex;gap:10px;justify-content:flex-end;margin-top:4px}
+.gal-nav button{width:48px;height:48px;border-radius:50%;border:2px solid var(--rosso);background:#fff;color:var(--rosso);font:700 22px Montserrat;cursor:pointer}
+</style>
+<section class="band gal" aria-labelledby="gal-t">
+  <div class="in">
+    <h2 id="gal-t">Si strappa, si divide, sparisce.</h2>
+    <div class="scroller" id="scroller" tabindex="0" aria-label="Foto del Cinnamore">
+      <figure><img src="img/candeline.jpg" alt="Cinnamore con sei candeline dorate a spirale accese e il biglietto a righe davanti" loading="lazy"><figcaption>Una candelina per roll: la torta di compleanno che non serve tagliare.</figcaption></figure>
+      <figure><img src="img/dall-alto.jpg" alt="Cinnamore visto dall'alto: sei roll lucidi stretti in cerchio su un'alzata di vetro, con il biglietto sotto" loading="lazy"><figcaption>Sei spirali, una sola teglia: si sfiorano in cottura e restano soffici dove si toccano.</figcaption></figure>
+      <figure><img src="img/scatola-alzata.jpg" alt="Scatola kraft con manico ed etichetta Cinnamore accanto alla torta sull'alzata di vetro" loading="lazy"><figcaption>Arriva nella sua scatola con il manico: pronta da portare, o da regalare con la tua dedica sul biglietto.</figcaption></figure>
+    </div>
+    <div class="gal-nav"><button type="button" id="prev" aria-label="Foto precedente">‹</button><button type="button" id="next" aria-label="Foto successiva">›</button></div>
+  </div>
+</section>
+
+<!-- ===== Compositore ===== -->
+<style>
+.comp .in{display:grid;gap:28px;align-items:start}
+@media(min-width:960px){.comp .in{grid-template-columns:1.15fr .85fr}.scontrino{position:sticky;top:20px}}
+.passo{border:0;margin:0 0 26px;padding:0}
+.passo legend,.passo>label:not(.extra){display:block;font-weight:800;color:var(--rosso);font-size:19px;margin-bottom:10px;padding:0}
+.passo legend small{font-weight:500;color:var(--crosta);font-size:14px}
+.giorni{display:flex;gap:10px;overflow-x:auto;padding:4px 2px 12px;scroll-snap-type:x proximity}
+.giorno{flex:none;scroll-snap-align:start;cursor:pointer;position:relative}
+.giorno input,.fascia input{position:absolute;opacity:0;pointer-events:none}
+.giorno span{display:grid;place-items:center;gap:1px;width:78px;min-height:84px;padding:8px 4px;border:2px solid var(--rosso);border-radius:16px;background:#fff;color:var(--rosso);font-weight:600;font-size:13px;line-height:1.15;text-align:center}
+.giorno b{font-size:26px;font-weight:800}
+.giorno input:checked+span,.fascia input:checked+span{background:var(--rosso);color:#fff}
+.giorno input:disabled+span,.fascia input:disabled+span{opacity:.4;border-style:dashed;cursor:not-allowed}
+.giorno input:focus-visible+span,.fascia input:focus-visible+span{outline:3px solid var(--rosso);outline-offset:3px}
+.fasce{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.fascia{cursor:pointer;position:relative}
+.fascia span{display:flex;align-items:center;justify-content:center;min-height:52px;border:2px solid var(--rosso);border-radius:14px;background:#fff;color:var(--rosso);font-weight:700;white-space:nowrap}
+.qta{display:inline-flex;border:2px solid var(--rosso);border-radius:999px;overflow:hidden}
+.qta button{width:54px;height:52px;border:0;background:#fff;color:var(--rosso);font:700 26px Montserrat;cursor:pointer}
+.qta button:disabled{opacity:.3}
+.qta output{width:56px;display:grid;place-items:center;font:800 22px Montserrat;color:var(--rosso);border-inline:2px solid var(--rosso);background:var(--panna)}
+.extra{display:flex;gap:12px;align-items:flex-start;padding:14px;border:2px solid var(--rosso);border-radius:14px;margin-bottom:10px;cursor:pointer;background:#fff}
+.extra input[type=checkbox]{width:24px;height:24px;accent-color:var(--rosso);flex:none;margin-top:2px}
+.extra b{color:var(--rosso)}
+.campo{width:100%;min-height:52px;padding:12px 14px;border:2px solid var(--rosso);border-radius:14px;background:var(--panna);font:500 16px Montserrat,sans-serif;color:var(--crosta)}
+.campo:focus{outline:none;background:#fff;box-shadow:0 0 0 4px rgba(208,25,40,.2)}
+textarea.campo{min-height:84px;resize:vertical}
+.aiuto{font-size:14px;margin:6px 0 0}
+.err{color:#fff;background:var(--rosso);border-radius:8px;padding:4px 10px;font-size:14px;font-weight:600;display:inline-block;margin-top:8px}
+.err:empty{display:none}
+.scontrino{background:#fff;border:2px solid var(--rosso);border-radius:6px;padding:26px 22px 22px;position:relative;box-shadow:0 20px 40px -26px rgba(107,42,18,.55)}
+.scontrino::after{content:"";position:absolute;left:-2px;right:-2px;bottom:-12px;height:12px;background:radial-gradient(circle at 8px -2px,transparent 9px,#fff 10px) 0 0/16px 12px repeat-x}
+.scontrino h3{font-size:22px;text-align:center;letter-spacing:.06em}
+.riga{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px dashed rgba(208,25,40,.4);font-size:16px}
+.riga span:last-child{text-align:right;font-weight:600}
+.tot{display:flex;justify-content:space-between;align-items:baseline;margin:14px 0 6px;color:var(--rosso);font-weight:800}
+.tot strong{font-size:34px;white-space:nowrap}
+.scontrino .btn{width:100%;margin-top:14px}
+.piccolo{font-size:14px;text-align:center;margin:10px 0 0}
+.inviato{background:var(--panna);border:2px dashed var(--rosso);border-radius:14px;padding:16px;margin-top:14px;font-size:15px;text-align:center}
+.ok-t{font-weight:800;color:var(--rosso);font-size:22px;margin:0 0 4px}
+.ok-cod{font-weight:800;color:var(--rosso);font-size:24px;letter-spacing:.03em;margin:0 0 8px}
+.errbox{background:var(--rosso);color:#fff;border-radius:12px;padding:12px 14px;font-weight:600;font-size:15px;margin-top:12px}
+.avviso-demo{background:#fff3b0;color:#5a3d00;border-radius:12px;padding:10px 14px;font-size:15px}
+.due-campi{display:grid;gap:14px}
+.due-campi label{display:block;font-weight:800;color:var(--rosso);font-size:19px;margin-bottom:10px}
+@media(min-width:560px){.due-campi{grid-template-columns:1fr 1fr}}
+.hp{position:absolute!important;left:-10000px;width:1px;height:1px;overflow:hidden}
+.giorno em{font-style:normal;font-size:11px;font-weight:800;margin-top:2px;background:var(--rosso);color:#fff;border-radius:999px;padding:0 6px}
+.giorno input:checked+span em{background:#fff;color:var(--rosso)}
+</style>
+<section class="band comp" id="componi" aria-labelledby="comp-t">
+  <div class="in">
+    <form id="f" novalidate>
+      <h2 id="comp-t">Ordina il tuo Cinnamore</h2>
+      <p>Due minuti. Premi conferma e hai subito il codice ordine, qui e nella tua email. Niente carte: paghi al ritiro.</p>
+      <p class="avviso-demo" id="demo" hidden>Anteprima: backend non ancora collegato, gli ordini sono simulati e non parte nessuna mail.</p>
+
+      <fieldset class="passo"><legend>1. Il giorno <small>— almeno 48 ore prima</small></legend>
+        <div class="giorni" id="giorni" role="radiogroup" aria-label="Giorno di ritiro"></div>
+        <div class="err" id="e-giorno"></div>
+      </fieldset>
+
+      <fieldset class="passo"><legend>2. La fascia di ritiro <small>— ritiro dedicato al Cinnamore fino alle 18:00</small></legend>
+        <div class="fasce" id="fasce" role="radiogroup" aria-label="Fascia oraria"></div>
+        <div class="err" id="e-fascia"></div>
+      </fieldset>
+
+      <fieldset class="passo"><legend>3. Quanti</legend>
+        <div class="qta"><button type="button" id="meno" aria-label="Uno in meno">−</button><output id="n" aria-live="polite">1</output><button type="button" id="piu" aria-label="Uno in più">+</button></div>
+        <p class="aiuto">Ne sforniamo al massimo 10 al giorno. Per un brunch aziendale scrivici prima.</p>
+      </fieldset>
+
+      <fieldset class="passo"><legend>4. Gli extra</legend>
+        <label class="extra"><input type="checkbox" id="candele"><span><b>Kit candeline dorate a spirale</b> — sei, una per roll · + € 3,50 a torta</span></label>
+        <label class="extra" for="dedica" style="cursor:default;display:block">
+          <b>Dedica scritta a mano sul biglietto</b> — gratis
+          <input class="campo" id="dedica" maxlength="60" placeholder="es. Buon compleanno Marta!" style="margin-top:10px">
+        </label>
+      </fieldset>
+
+      <div class="passo"><label for="nome">5. A nome di</label>
+        <input class="campo" id="nome" autocomplete="name" maxlength="60" placeholder="Nome e cognome">
+        <div class="err" id="e-nome"></div>
+      </div>
+      <div class="passo due-campi">
+        <div><label for="tel">Telefono</label><input class="campo" id="tel" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="333 123 4567"><div class="err" id="e-tel"></div></div>
+        <div><label for="email">Email</label><input class="campo" id="email" type="email" inputmode="email" autocomplete="email" maxlength="120" placeholder="nome@esempio.it"><div class="err" id="e-email"></div></div>
+      </div>
+      <div class="hp" aria-hidden="true"><label for="website">Non compilare</label><input id="website" tabindex="-1" autocomplete="off"></div>
+      <div class="passo"><label for="note">Note <small style="font-weight:500">(facoltativo)</small></label>
+        <textarea class="campo" id="note" maxlength="300" placeholder="es. lo ritira mia sorella Giulia"></textarea>
+        <p class="aiuto">Allergeni: glutine, uova, lattosio. Non sono previste versioni senza lattosio (né senza glutine o uova).</p>
+      </div>
+      <div class="passo">
+        <label class="extra" style="border-style:dashed"><input type="checkbox" id="privacy"><span>Ho letto l'<a id="privacy-link" href="#" target="_blank" rel="noopener">informativa privacy</a> e confermo il preordine, con ritiro e pagamento da Checchi Café.</span></label>
+        <div class="err" id="e-privacy"></div>
+      </div>
+    </form>
+
+    <aside class="scontrino" aria-labelledby="sc-t">
+      <h3 id="sc-t">IL TUO CINNAMORE</h3>
+      <div id="righe"></div>
+      <div class="tot"><span>Da pagare al ritiro</span><strong id="tot">€ 28,00</strong></div>
+      <div class="errbox" id="errbox" role="alert" hidden></div>
+      <button class="btn" type="button" id="invia">Conferma il preordine</button>
+      <p class="piccolo">Checchi Café · Via Corsica 225, Brescia</p>
+      <div class="inviato" id="inviato" hidden tabindex="-1">
+        <p class="ok-t">Preordine confermato!</p>
+        <p class="ok-cod" id="ok-cod"></p>
+        <p id="ok-testo"></p>
+        <p class="aiuto" id="ok-mail"></p>
+        <p style="margin:12px 0 0"><a class="btn ghost" id="ok-wa" href="#" target="_blank" rel="noopener">Cambi o dubbi? WhatsApp</a></p>
+        <p style="margin:10px 0 0"><button class="btn ghost" type="button" id="altro">Fai un altro ordine</button></p>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<!-- ===== Come si gusta ===== -->
+<style>
+.gusto{background:var(--az)}
+.tre{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.tre div{background:#fff;border:2px solid var(--rosso);border-radius:18px;padding:20px}
+.tre h3{font-size:21px}
+.tre p{margin:0}
+</style>
+<section class="band gusto" aria-labelledby="gu-t">
+  <div class="in">
+    <h2 id="gu-t">A casa, tre cose da sapere</h2>
+    <div class="tre">
+      <div><h3>Scaldalo poco</h3><p>Forno statico a 150–160°C per 4–5 minuti, coperto con stagnola se non vuoi dorarlo di più. Al microonde: 1 minuto–1 minuto e mezzo per tutto il Cinnamore, 30 secondi per il singolo roll.</p></div>
+      <div><h3>Non in frigo</h3><p>Nel sacchetto trasparente che trovi dentro la confezione, in un posto fresco e asciutto, resta morbido 3 giorni. I roll singoli si congelano in un sacchetto fino a 30 giorni.</p></div>
+      <div><h3>Niente coltello</h3><p>Ogni roll si stacca con le mani. Se le candeline sono sei, ognuno spegne la sua.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FAQ ===== -->
+<style>
+.faq{max-width:780px}
+.faq details{border-bottom:2px solid var(--rosso)}
+.faq summary{cursor:pointer;list-style:none;padding:18px 40px 18px 0;font-weight:700;color:var(--rosso);font-size:18px;position:relative}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:4px;top:12px;font-size:28px}
+.faq details[open] summary::after{content:"–"}
+.faq details p{padding-bottom:16px;margin:0}
+</style>
+<section class="band" aria-labelledby="faq-t">
+  <div class="in faq">
+    <h2 id="faq-t">Domande che ci fanno al banco</h2>
+    <details><summary>Perché 48 ore prima?</summary><p>Impasto dedicato e lievitazione lenta, cottura la mattina del ritiro. Le 48 ore ci servono per farlo bene e senza sprechi.</p></details>
+    <details><summary>Quando è confermato il mio ordine?</summary><p>Appena premi "Conferma il preordine": vedi subito il codice ordine (tipo CIN-20261220-003) e ti arriva una mail di riepilogo. Se nel frattempo il giorno si è riempito, te lo diciamo prima di confermare.</p></details>
+    <details><summary>Quando posso ritirarlo?</summary><p>Dalle 10:00 alle 18:00 nella fascia scelta, con ritiro dedicato al Cinnamore fino alle 18:00: 12, 13 e 14 dicembre, poi dal 17 dicembre al 6 gennaio. Chiusi il 15, il 16 e il 25 dicembre.</p></details>
+    <details><summary>C'è una versione senza lattosio?</summary><p>No. La ricetta è una sola e contiene glutine, uova e lattosio: non sono previste versioni senza lattosio.</p></details>
+    <details><summary>Come si paga?</summary><p>Al ritiro, alla cassa. Online non paghi nulla.</p></details>
+    <details><summary>Può ritirarlo un'altra persona?</summary><p>Sì: basta il codice ordine o il nome con cui l'hai prenotato.</p></details>
+    <details><summary>Posso cambiare o annullare?</summary><p>Sì, fino a 48 ore prima del ritiro: scrivici nella stessa chat con il codice ordine.</p></details>
+  </div>
+</section>
+
+<!-- ===== Footer ===== -->
+<style>
+footer{background:var(--riga);text-align:center}
+footer .tag{display:inline-block;max-width:520px;width:100%}
+footer p{margin:0 0 6px}
+</style>
+<footer class="band">
+  <div class="tag">
+    <p class="marchio" style="font-size:clamp(34px,7vw,54px)">CINNAMORE</p>
+    <p class="special">For your special days</p>
+    <p><b>Checchi Café</b> · Via Corsica 225, Brescia</p>
+    <p><a href="tel:+390305356177">030 535 6177</a> · <a href="mailto:info@checchicafe.com">info@checchicafe.com</a></p>
+    <p>Ritiro dalle 10:00 alle 18:00 · dal 12 dicembre al 6 gennaio, chiuso 15, 16 e 25 dicembre</p>
+    <p>Allergeni: glutine, uova, lattosio</p>
+  </div>
+</footer>
+
+<script>
+{
+/* ====== CONFIGURAZIONE ======
+   webApp: incolla qui l'URL della Web App di Google Apps Script (finisce con /exec).
+   Finché resta tra parentesi quadre la pagina gira in ANTEPRIMA: ordini simulati, nessuna mail. */
+const CFG = {
+  webApp: "https://script.google.com/macros/s/AKfycbyxPNzKn3Va_advQbhhOzwCdI-2FVEDk-IObl3ohK2m75-qme7kL9VzY_p5uUm7BV3ORA/exec",
+  privacy: "[LINK_PRIVACY_POLICY]",
+  locale: "Checchi Café",
+  waNumero: "393355775576",  // WhatsApp per le domande
+  prezzo: 28, prezzoCandele: 3.5,
+  inizio: "2026-12-12", fine: "2027-01-06", chiusi: ["2026-12-15","2026-12-16","2026-12-25"],
+  fasce: ["10:00 - 12:00","12:00 - 14:00","14:00 - 16:00","16:00 - 18:00"],
+  ore: 48, max: 10, tz: "Europe/Rome"
+};
+const OCC = [
+  {k:"Colazione di Natale", t:"Ritiralo la vigilia: la mattina di Natale, caffè sul fuoco, quattro minuti di forno e sei roll da dividere prima ancora di aprire i regali.", ded:"Buon Natale da noi!"},
+  {k:"Compleanno", t:"Una candelina per roll e nessun coltello: la torta di compleanno che si mangia con le mani.", ded:"Buon compleanno …!", candele:true},
+  {k:"Brunch con amici", t:"Al centro del tavolo, tra uova e caffè: sei persone, sei roll, nessuna discussione su chi taglia.", ded:""},
+  {k:"In ufficio", t:"Il dolce che si divide senza piattini: posalo sulla scrivania alle 10 e guarda cosa succede.", ded:"Buone feste dal team"},
+  {k:"Senza un motivo", t:"Anche un martedì qualunque può diventare una giornata speciale.", ded:""}
+];
+const $ = s => document.querySelector(s);
+const st = {occ:null, giorno:null, fascia:null, n:1, disp:null, skew:0, invio:false};
+const DEMO = /^\[.*\]$/.test(CFG.webApp);
+const resta = ds => st.disp && st.disp[ds] != null ? st.disp[ds] : CFG.max;
+const maxN = () => st.giorno ? Math.max(1, Math.min(CFG.max, resta(st.giorno))) : CFG.max;
+async function caricaDisp(){
+  if (DEMO) return;
+  try {
+    const r = await fetch(CFG.webApp + (CFG.webApp.includes("?") ? "&" : "?") + "_=" + Date.now(), {redirect:"follow"});
+    const d = JSON.parse(await r.text());
+    if (!d.ok) throw new Error(d.error);
+    if (typeof d.serverNow === "number") st.skew = d.serverNow - Date.now();
+    st.disp = {}; d.days.forEach(x => st.disp[x.date] = x.closed ? 0 : x.remaining);
+    disegnaGiorni(); scontrino();
+  } catch (e) { console.warn("Disponibilità non lette", e); }
+}
+const euro = v => "€ " + v.toFixed(2).replace(".", ",");
+const G = ["dom","lun","mar","mer","gio","ven","sab"], GL = ["domenica","lunedì","martedì","mercoledì","giovedì","venerdì","sabato"];
+const M = ["gen","feb","mar","apr","mag","giu","lug","ago","set","ott","nov","dic"], ML = ["gennaio","febbraio","marzo","aprile","maggio","giugno","luglio","agosto","settembre","ottobre","novembre","dicembre"];
+const parti = ds => { const [y,m,d] = ds.split("-").map(Number); return {y,m,d,wd:new Date(Date.UTC(y,m-1,d)).getUTCDay()}; };
+const etichetta = ds => { const p = parti(ds); return `${GL[p.wd]} ${p.d} ${ML[p.m-1]}`; };
+const dmy = ds => { const p = parti(ds); return `${G[p.wd]} ${String(p.d).padStart(2,"0")}/${String(p.m).padStart(2,"0")}/${p.y}`; };
+
+/* ora di Roma -> istante esatto */
+const fmt = new Intl.DateTimeFormat("en-US",{timeZone:CFG.tz,hourCycle:"h23",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",second:"2-digit"});
+const off = u => { const p = {}; fmt.formatToParts(new Date(u)).forEach(x => p[x.type] = x.value); return Date.UTC(+p.year,+p.month-1,+p.day,+p.hour%24,+p.minute,+p.second) - Math.floor(u/1000)*1000; };
+const roma = (ds, hm) => { const [y,m,d] = ds.split("-").map(Number), [h,mi] = hm.split(":").map(Number); const g = Date.UTC(y,m-1,d,h,mi); let t = g - off(g); const o2 = off(t); if (o2 !== off(g)) t = g - o2; return t; };
+const ok = (ds, f) => roma(ds, f.slice(0,5)) - (Date.now() + (st.skew||0)) >= CFG.ore * 3600000;
+const giorni = () => { const out = []; const a = parti(CFG.inizio), b = parti(CFG.fine); for (let t = Date.UTC(a.y,a.m-1,a.d); t <= Date.UTC(b.y,b.m-1,b.d); t += 864e5) out.push(new Date(t).toISOString().slice(0,10)); return out; };
+
+/* nastro: prossimo ritiro prenotabile */
+function nastro(){
+  for (const ds of giorni()) {
+    if (CFG.chiusi.includes(ds)) continue;
+    const f = CFG.fasce.find(x => ok(ds, x));
+    if (f) { $("#nastro").innerHTML = `Prossimo ritiro prenotabile: <b>${etichetta(ds)}, dalle ${f.slice(0,5)}</b> · massimo 10 al giorno`; return; }
+  }
+  $("#nastro").textContent = "Preordini chiusi: il Cinnamore torna presto. Scrivici per un'occasione speciale.";
+}
+
+/* occasioni */
+$("#occ").innerHTML = OCC.map((o,i) => `<button type="button" data-i="${i}" aria-pressed="false">${o.k}</button>`).join("");
+function scegliOcc(i){
+  st.occ = OCC[i];
+  document.querySelectorAll("#occ button").forEach(b => b.setAttribute("aria-pressed", b.dataset.i == i));
+  $("#occ-testo").textContent = st.occ.t;
+  if (st.occ.candele) $("#candele").checked = true;
+  $("#dedica").placeholder = st.occ.ded ? "es. " + st.occ.ded : "es. Buone feste!";
+  scontrino();
+}
+$("#occ").addEventListener("click", e => { const b = e.target.closest("button"); if (b) scegliOcc(+b.dataset.i); });
+
+/* giorni e fasce */
+function disegnaGiorni(){
+  $("#giorni").innerHTML = giorni().filter(ds => CFG.chiusi.includes(ds) ? roma(ds,"23:59") > Date.now() : CFG.fasce.some(f => ok(ds,f))).map(ds => {
+    const p = parti(ds), chiuso = CFG.chiusi.includes(ds), rem = resta(ds), dis = chiuso || rem <= 0;
+    if (dis && st.giorno === ds) { st.giorno = null; st.fascia = null; }
+    const badge = chiuso ? "" : rem <= 0 ? "<em>esaurito</em>" : rem <= 3 ? `<em>${rem === 1 ? "ultimo" : "ultimi " + rem}</em>` : "";
+    return `<label class="giorno"><input type="radio" name="g" value="${ds}" ${dis?"disabled":""} ${st.giorno===ds?"checked":""} aria-label="${etichetta(ds)}${chiuso?", chiuso":rem<=0?", esaurito":rem<=3?", ultimi "+rem:""}"><span>${G[p.wd]}<b>${p.d}</b>${chiuso?"chiuso":M[p.m-1]}${badge}</span></label>`;
+  }).join("");
+}
+function disegnaFasce(){
+  if (!st.giorno) { $("#fasce").innerHTML = `<p class="aiuto" style="margin:0">Prima scegli il giorno.</p>`; return; }
+  $("#fasce").innerHTML = CFG.fasce.map(f => { const v = ok(st.giorno,f); if (!v && st.fascia===f) st.fascia = null;
+    return `<label class="fascia"><input type="radio" name="fa" value="${f}" ${v?"":"disabled"} ${st.fascia===f?"checked":""}><span>${f}</span></label>`; }).join("");
+}
+$("#giorni").addEventListener("change", e => { st.giorno = e.target.value; $("#e-giorno").textContent = ""; disegnaFasce(); scontrino(); });
+$("#fasce").addEventListener("change", e => { st.fascia = e.target.value; $("#e-fascia").textContent = ""; scontrino(); });
+$("#meno").addEventListener("click", () => { st.n = Math.max(1, st.n-1); scontrino(); });
+$("#piu").addEventListener("click", () => { st.n = Math.min(maxN(), st.n+1); scontrino(); });
+["#candele","#dedica","#nome","#note"].forEach(s => $(s).addEventListener("input", () => { if (s==="#nome") $("#e-nome").textContent = ""; scontrino(); }));
+
+const totale = () => st.n * CFG.prezzo + ($("#candele").checked ? st.n * CFG.prezzoCandele : 0);
+function scontrino(){
+  if (st.n > maxN()) st.n = maxN();
+  $("#n").textContent = st.n; $("#meno").disabled = st.n <= 1; $("#piu").disabled = st.n >= maxN();
+  const r = [
+    ["Cinnamore", `${st.n} × ${euro(CFG.prezzo)}`],
+    ["Giorno", st.giorno ? etichetta(st.giorno) : "—"],
+    ["Fascia", st.fascia || "—"],
+    ...($("#candele").checked ? [["Candeline", `${st.n} × ${euro(CFG.prezzoCandele)}`]] : []),
+    ...($("#dedica").value.trim() ? [["Dedica", "“" + $("#dedica").value.trim() + "”"]] : []),
+    ...(st.occ ? [["Occasione", st.occ.k]] : [])
+  ];
+  $("#righe").innerHTML = "";
+  r.forEach(([a,b]) => { const d = document.createElement("div"); d.className = "riga"; const x = document.createElement("span"), y = document.createElement("span"); x.textContent = a; y.textContent = b; d.append(x,y); $("#righe").append(d); });
+  $("#tot").textContent = euro(totale());
+}
+
+function valido(){
+  let primo = null;
+  ["giorno","fascia","nome","tel","email","privacy"].forEach(k => $("#e-"+k).textContent = "");
+  const no = (id, msg, el) => { $("#e-"+id).textContent = msg; primo = primo || el; };
+  if (!st.giorno) no("giorno", "Scegli il giorno di ritiro.", $("#giorni"));
+  if (!st.fascia || (st.giorno && !ok(st.giorno, st.fascia))) no("fascia", "Scegli una fascia di ritiro.", $("#fasce"));
+  if ($("#nome").value.trim().length < 3) no("nome", "Scrivi a nome di chi lo prepariamo.", $("#nome"));
+  if (!/^\+?\d{8,15}$/.test($("#tel").value.replace(/[\s.\-\/()]/g, ""))) no("tel", "Controlla il numero (es. 333 123 4567).", $("#tel"));
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test($("#email").value.trim())) no("email", "Controlla l'email: lì ti arriva il riepilogo.", $("#email"));
+  if (!$("#privacy").checked) no("privacy", "Serve la conferma per inviare il preordine.", $("#privacy"));
+  if (primo) { primo.scrollIntoView({behavior:"smooth", block:"center"}); if (primo.focus) primo.focus({preventScroll:true}); }
+  return !primo;
+}
+["#tel","#email"].forEach(s => $(s).addEventListener("input", () => $("#e-" + s.slice(1)).textContent = ""));
+$("#privacy").addEventListener("change", () => $("#e-privacy").textContent = "");
+$("#privacy-link").href = CFG.privacy;
+if (DEMO) $("#demo").hidden = false;
+
+async function spedisci(p){
+  if (DEMO) { await new Promise(r => setTimeout(r, 900)); return {ok:true, demo:true, orderId:"CIN-" + p.date.replace(/-/g,"") + "-000", total: totale(), emailSent:true}; }
+  const r = await fetch(CFG.webApp, {method:"POST", headers:{"Content-Type":"text/plain;charset=utf-8"}, body: JSON.stringify(p), redirect:"follow"});
+  const d = JSON.parse(await r.text());
+  return d;
+}
+$("#invia").addEventListener("click", async () => {
+  if (st.invio || !valido()) return;
+  const box = $("#errbox"); box.hidden = true;
+  const p = { name: $("#nome").value.trim().replace(/\s+/g," "), phone: $("#tel").value.trim(), email: $("#email").value.trim(),
+    qty: st.n, date: st.giorno, slot: st.fascia, notes: $("#note").value.trim(), candele: $("#candele").checked,
+    dedica: $("#dedica").value.trim(), occasione: st.occ ? st.occ.k : "", privacy: true, website: $("#website").value };
+  st.invio = true; const b = $("#invia"); b.disabled = true; b.textContent = "Stiamo registrando il tuo ordine...";
+  try {
+    const d = await spedisci(p);
+    if (d && d.ok) {
+      $("#ok-cod").textContent = d.orderId;
+      $("#ok-testo").textContent = `${p.qty} Cinnamore${p.candele ? " con candeline" : ""} · ${etichetta(p.date)}, ${p.slot} · da pagare al ritiro ${euro(d.total)}`;
+      $("#ok-mail").textContent = d.demo ? "Anteprima: ordine simulato, nessuna mail inviata." : d.emailSent === false ? "La mail di riepilogo può tardare qualche minuto: intanto salva il codice." : `Riepilogo inviato a ${p.email}.`;
+      $("#ok-wa").href = "https://wa.me/" + CFG.waNumero + "?text=" + encodeURIComponent(`Ciao ${CFG.locale}, ho il preordine Cinnamore ${d.orderId} e vorrei `);
+      b.hidden = true; $("#inviato").hidden = false; $("#inviato").focus({preventScroll:true});
+      $("#inviato").scrollIntoView({behavior:"smooth", block:"center"});
+      document.querySelectorAll("#f input, #f textarea, #f button").forEach(x => x.disabled = true);
+      if (st.disp && typeof d.remaining === "number") st.disp[p.date] = d.remaining;
+    } else {
+      box.textContent = (d && d.error) || "Non siamo riusciti a registrare l'ordine. Riprova tra poco.";
+      box.hidden = false;
+      if (d && ["SOLD_OUT","NOT_ENOUGH","TOO_LATE","DATE_INVALID"].includes(d.code)) caricaDisp();
+    }
+  } catch (e) {
+    box.textContent = "La connessione si è interrotta e non sappiamo se l'ordine è arrivato. Controlla la tua email tra qualche minuto: se non trovi la conferma, riprova o scrivici su WhatsApp.";
+    box.hidden = false;
+  } finally { st.invio = false; if (!b.hidden) { b.disabled = false; b.textContent = "Conferma il preordine"; } }
+});
+$("#altro").addEventListener("click", () => {
+  document.querySelectorAll("#f input, #f textarea, #f button").forEach(x => x.disabled = false);
+  ["#dedica","#note"].forEach(s => $(s).value = ""); $("#privacy").checked = false;
+  st.giorno = null; st.fascia = null; st.n = 1;
+  $("#inviato").hidden = true; $("#invia").hidden = false; $("#invia").disabled = false; $("#invia").textContent = "Conferma il preordine";
+  disegnaGiorni(); disegnaFasce(); scontrino(); caricaDisp();
+  $("#componi").scrollIntoView({behavior:"smooth"});
+});
+
+/* galleria */
+const sc = $("#scroller");
+const passo = d => { const f = sc.querySelector("figure"); sc.scrollBy({left: d * (f.offsetWidth + 16), behavior:"smooth"}); };
+$("#prev").addEventListener("click", () => passo(-1));
+$("#next").addEventListener("click", () => passo(1));
+sc.addEventListener("keydown", e => { if (e.key === "ArrowRight") passo(1); if (e.key === "ArrowLeft") passo(-1); });
+
+nastro(); disegnaGiorni(); disegnaFasce(); scontrino(); caricaDisp();
+setInterval(() => { if (st.invio || !$("#inviato").hidden) return; nastro(); disegnaGiorni(); disegnaFasce(); }, 60000);
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") caricaDisp(); });
+}
+</script>
+</body>
+</html>
