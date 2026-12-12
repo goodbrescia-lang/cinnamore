@@ -336,7 +336,9 @@ const maxN = () => st.giorno ? Math.max(1, Math.min(CFG.max, resta(st.giorno))) 
 async function caricaDisp(){
   if (DEMO) return;
   try {
-    const r = await fetch(CFG.webApp + (CFG.webApp.includes("?") ? "&" : "?") + "_=" + Date.now(), {redirect:"follow"});
+    let v = "";
+    try { if (!sessionStorage.getItem("cin_v")) { sessionStorage.setItem("cin_v", "1"); v = "&v=1"; } } catch (e) {}
+    const r = await fetch(CFG.webApp + (CFG.webApp.includes("?") ? "&" : "?") + "_=" + Date.now() + v, {redirect:"follow"});
     const d = JSON.parse(await r.text());
     if (!d.ok) throw new Error(d.error);
     if (typeof d.serverNow === "number") st.skew = d.serverNow - Date.now();
