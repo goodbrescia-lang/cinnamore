@@ -47,7 +47,7 @@ html{scroll-behavior:smooth;scroll-padding-top:20px}
 
 <!-- ===== Nastro in alto ===== -->
 <style>
-.nastro{background:var(--rosso);color:#fff;text-align:center;font-weight:600;font-size:15px;padding:9px 16px}
+.nastro{background:var(--rosso);color:#fff;text-align:center;font-weight:600;font-size:clamp(16px,2.1vw,20px);line-height:1.35;padding:12px 16px}
 .nastro b{font-weight:800}
 </style>
 <div class="nastro" id="nastro">Preordini aperti dal 12 dicembre al 6 gennaio · massimo 10 Cinnamore al giorno</div>
@@ -259,7 +259,7 @@ textarea.campo{min-height:84px;resize:vertical}
   <div class="in">
     <h2 id="gu-t">A casa, tre cose da sapere</h2>
     <div class="tre">
-      <div><h3>Scaldalo poco</h3><p>Forno statico a 150–160°C per 4–5 minuti, coperto con stagnola se non vuoi dorarlo di più. Al microonde: 1 minuto–1 minuto e mezzo per tutto il Cinnamore, 30 secondi per il singolo roll.</p></div>
+      <div><h3>Scaldalo poco</h3><p>Al microonde: 1 minuto–1 minuto e mezzo per tutto il Cinnamore, 30 secondi per il singolo roll. Forno statico a 150–160°C per 4–5 minuti, coperto con stagnola se non vuoi dorarlo di più.</p></div>
       <div><h3>Non in frigo</h3><p>Nel sacchetto trasparente che trovi dentro la confezione, in un posto fresco e asciutto, resta morbido 3 giorni. I roll singoli si congelano in un sacchetto fino a 30 giorni.</p></div>
       <div><h3>Niente coltello</h3><p>Ogni roll si stacca con le mani. Se le candeline sono sei, ognuno spegne la sua.</p></div>
     </div>
@@ -279,7 +279,7 @@ textarea.campo{min-height:84px;resize:vertical}
 <section class="band" aria-labelledby="faq-t">
   <div class="in faq">
     <h2 id="faq-t">Domande che ci fanno al banco</h2>
-    <details><summary>Perché 48 ore prima?</summary><p>Impasto dedicato e lievitazione lenta, cottura la mattina del ritiro. Le 48 ore ci servono per farlo bene e senza sprechi.</p></details>
+    <details><summary>Perché 48 ore prima?</summary><p>Impasto dedicato e lievitazione lenta, cottura la mattina del ritiro. Le 48 ore ci servono per farlo bene.</p></details>
     <details><summary>Quando è confermato il mio ordine?</summary><p>Appena premi "Conferma il preordine": vedi subito il codice ordine (tipo CIN-20261220-003) e ti arriva una mail di riepilogo. Se nel frattempo il giorno si è riempito, te lo diciamo prima di confermare.</p></details>
     <details><summary>Quando posso ritirarlo?</summary><p>Dalle 10:00 alle 18:00 nella fascia scelta, con ritiro dedicato al Cinnamore fino alle 18:00: 12, 13 e 14 dicembre, poi dal 17 dicembre al 6 gennaio. Chiusi il 15, il 16 e il 25 dicembre.</p></details>
     <details><summary>C'è una versione senza lattosio?</summary><p>No. La ricetta è una sola e contiene glutine, uova e lattosio: non sono previste versioni senza lattosio.</p></details>
@@ -363,7 +363,7 @@ function nastro(){
   for (const ds of giorni()) {
     if (CFG.chiusi.includes(ds)) continue;
     const f = CFG.fasce.find(x => ok(ds, x));
-    if (f) { $("#nastro").innerHTML = `Prossimo ritiro prenotabile: <b>${etichetta(ds)}, dalle ${f.slice(0,5)}</b> · massimo 10 al giorno`; return; }
+    if (f) { $("#nastro").innerHTML = `Prossimo ritiro prenotabile: <b>${etichetta(ds)}, dalle ${f.slice(0,5)}</b> · massimo 10 al giorno · lo paghi al locale quando lo ritiri`; return; }
   }
   $("#nastro").textContent = "Preordini chiusi: il Cinnamore torna presto. Scrivici per un'occasione speciale.";
 }
