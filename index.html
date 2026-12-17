@@ -50,7 +50,7 @@ html{scroll-behavior:smooth;scroll-padding-top:20px}
 .nastro{background:var(--rosso);color:#fff;text-align:center;font-weight:600;font-size:clamp(16px,2.1vw,20px);line-height:1.35;padding:12px 16px}
 .nastro b{font-weight:800}
 </style>
-<div class="nastro" id="nastro">Preordini aperti dal 12 dicembre al 6 gennaio · massimo 10 Cinnamore al giorno</div>
+<div class="nastro" id="nastro">Preordini aperti fino al 31 marzo · massimo 10 Cinnamore al giorno</div>
 
 <!-- ===== Hero ===== -->
 <style>
@@ -209,6 +209,15 @@ textarea.campo{min-height:84px;resize:vertical}
         </label>
       </fieldset>
 
+      <fieldset class="passo" id="passo-gift"><legend>Hai una gift card Cinnamore?</legend>
+        <label class="extra"><input type="checkbox" id="gift-on"><span><b>Sì, uso la gift card</b> — copre € 28,00, cioè un Cinnamore</span></label>
+        <div id="gift-box" hidden>
+          <input class="campo" id="gift" maxlength="48" autocomplete="off" spellcheck="false" placeholder="Codice della gift card, es. 058fe0b4-06a1-497f-…">
+          <p class="aiuto">Lo trovi sulla gift card ricevuta via mail, sotto "Codice". Al ritiro mostrala in cassa, anche dal telefono. Una gift card per ordine.</p>
+          <div class="err" id="e-gift"></div>
+        </div>
+      </fieldset>
+
       <div class="passo"><label for="nome">5. A nome di</label>
         <input class="campo" id="nome" autocomplete="name" maxlength="60" placeholder="Nome e cognome">
         <div class="err" id="e-nome"></div>
@@ -281,9 +290,10 @@ textarea.campo{min-height:84px;resize:vertical}
     <h2 id="faq-t">Domande che ci fanno al banco</h2>
     <details><summary>Perché 48 ore prima?</summary><p>Impasto dedicato e lievitazione lenta, cottura la mattina del ritiro. Le 48 ore ci servono per farlo bene.</p></details>
     <details><summary>Quando è confermato il mio ordine?</summary><p>Appena premi "Conferma il preordine": vedi subito il codice ordine (tipo CIN-20261220-003) e ti arriva una mail di riepilogo. Se nel frattempo il giorno si è riempito, te lo diciamo prima di confermare.</p></details>
-    <details><summary>Quando posso ritirarlo?</summary><p>Dalle 10:00 alle 18:00 nella fascia scelta, con ritiro dedicato al Cinnamore fino alle 18:00: 12, 13 e 14 dicembre, poi dal 17 dicembre al 6 gennaio. Chiusi il 15, il 16 e il 25 dicembre.</p></details>
+    <details><summary>Quando posso ritirarlo?</summary><p>Dalle 10:00 alle 18:00 nella fascia scelta, con ritiro dedicato al Cinnamore fino alle 18:00, fino al 31 marzo 2027. Siamo chiusi il 15, 16 e 25 dicembre e il 7, 8, dall'11 al 15 e il 25 gennaio; dal 7 gennaio anche ogni martedì e mercoledì. Nel calendario trovi solo i giorni aperti.</p></details>
+    <details><summary>Ho ricevuto una gift card Cinnamore: come la uso?</summary><p>Prenota qui almeno 48 ore prima, come tutti. Nel modulo spunta "Sì, uso la gift card" e copia il codice che trovi sulla gift card. Il giorno scelto mostrala in cassa, anche dal telefono: copre € 28,00, quindi un Cinnamore non lo paghi. Candeline o pezzi in più si pagano a parte. Vale fino alla data scritta sulla gift card.</p></details>
     <details><summary>C'è una versione senza lattosio?</summary><p>No. La ricetta è una sola e contiene glutine, uova e lattosio: non sono previste versioni senza lattosio.</p></details>
-    <details><summary>Come si paga?</summary><p>Al ritiro, alla cassa, in contanti o con carta di credito. Online non paghi nulla.</p></details>
+    <details><summary>Come si paga?</summary><p>Al ritiro, alla cassa, in contanti o con carta di credito, oppure con la gift card Cinnamore. Online non paghi nulla.</p></details>
     <details><summary>Può ritirarlo un'altra persona?</summary><p>Sì: basta il codice ordine o il nome con cui l'hai prenotato.</p></details>
     <details><summary>Posso cambiare o annullare?</summary><p>Sì, fino a 48 ore prima del ritiro: scrivici nella stessa chat con il codice ordine.</p></details>
   </div>
@@ -301,7 +311,7 @@ footer p{margin:0 0 6px}
     <p class="special">For your special days</p>
     <p><b>Checchi Café</b> · Via Corsica 225, Brescia</p>
     <p><a href="tel:+390305356177">030 535 6177</a> · <a href="mailto:info@checchicafe.com">info@checchicafe.com</a></p>
-    <p>Ritiro dalle 10:00 alle 18:00 · dal 12 dicembre al 6 gennaio, chiuso 15, 16 e 25 dicembre</p>
+    <p>Ritiro dalle 10:00 alle 18:00 · preordini fino al 31 marzo · dal 7 gennaio chiuso martedì e mercoledì</p>
     <p>Allergeni: glutine, uova, lattosio</p>
   </div>
 </footer>
@@ -317,7 +327,10 @@ const CFG = {
   locale: "Checchi Café",
   waNumero: "393355775576",  // WhatsApp per le domande
   prezzo: 28, prezzoCandele: 3.5,
-  inizio: "2026-12-12", fine: "2027-01-06", chiusi: ["2026-12-15","2026-12-16","2026-12-25"],
+  inizio: "2026-12-12", fine: "2027-03-31",
+  chiusi: ["2026-12-15","2026-12-16","2026-12-25","2027-01-07","2027-01-08","2027-01-11","2027-01-12","2027-01-13","2027-01-14","2027-01-15","2027-01-25"],
+  settimanale: { dal: "2027-01-07", giorni: [2, 3] },   // dal 7 gennaio chiuso martedì e mercoledì
+  valoreGift: 28,
   fasce: ["10:00 - 12:00","12:00 - 14:00","14:00 - 16:00","16:00 - 18:00"],
   ore: 48, max: 10, tz: "Europe/Rome"
 };
@@ -359,11 +372,13 @@ const off = u => { const p = {}; fmt.formatToParts(new Date(u)).forEach(x => p[x
 const roma = (ds, hm) => { const [y,m,d] = ds.split("-").map(Number), [h,mi] = hm.split(":").map(Number); const g = Date.UTC(y,m-1,d,h,mi); let t = g - off(g); const o2 = off(t); if (o2 !== off(g)) t = g - o2; return t; };
 const ok = (ds, f) => roma(ds, f.slice(0,5)) - (Date.now() + (st.skew||0)) >= CFG.ore * 3600000;
 const giorni = () => { const out = []; const a = parti(CFG.inizio), b = parti(CFG.fine); for (let t = Date.UTC(a.y,a.m-1,a.d); t <= Date.UTC(b.y,b.m-1,b.d); t += 864e5) out.push(new Date(t).toISOString().slice(0,10)); return out; };
+const settimanale = ds => !!(CFG.settimanale && ds >= CFG.settimanale.dal && CFG.settimanale.giorni.includes(parti(ds).wd));
+const chiuso = ds => CFG.chiusi.includes(ds) || settimanale(ds);
 
 /* nastro: prossimo ritiro prenotabile */
 function nastro(){
   for (const ds of giorni()) {
-    if (CFG.chiusi.includes(ds)) continue;
+    if (chiuso(ds)) continue;
     const f = CFG.fasce.find(x => ok(ds, x));
     if (f) { $("#nastro").innerHTML = `Prossimo ritiro prenotabile: <b>${etichetta(ds)}, dalle ${f.slice(0,5)}</b> · massimo 10 al giorno · lo paghi al locale quando lo ritiri`; return; }
   }
@@ -384,7 +399,7 @@ $("#occ").addEventListener("click", e => { const b = e.target.closest("button");
 
 /* giorni e fasce */
 function disegnaGiorni(){
-  $("#giorni").innerHTML = giorni().filter(ds => CFG.chiusi.includes(ds) ? roma(ds,"23:59") > Date.now() : CFG.fasce.some(f => ok(ds,f))).map(ds => {
+  $("#giorni").innerHTML = giorni().filter(ds => settimanale(ds) ? false : CFG.chiusi.includes(ds) ? roma(ds,"23:59") > Date.now() : CFG.fasce.some(f => ok(ds,f))).map(ds => {
     const p = parti(ds), chiuso = CFG.chiusi.includes(ds), rem = resta(ds), dis = chiuso || rem <= 0;
     if (dis && st.giorno === ds) { st.giorno = null; st.fascia = null; }
     const badge = chiuso ? "" : rem <= 0 ? "<em>esaurito</em>" : rem <= 3 ? `<em>${rem === 1 ? "ultimo" : "ultimi " + rem}</em>` : "";
@@ -402,7 +417,9 @@ $("#meno").addEventListener("click", () => { st.n = Math.max(1, st.n-1); scontri
 $("#piu").addEventListener("click", () => { st.n = Math.min(maxN(), st.n+1); scontrino(); });
 ["#candele","#dedica","#nome","#note"].forEach(s => $(s).addEventListener("input", () => { if (s==="#nome") $("#e-nome").textContent = ""; scontrino(); }));
 
-const totale = () => st.n * CFG.prezzo + ($("#candele").checked ? st.n * CFG.prezzoCandele : 0);
+const lordo = () => st.n * CFG.prezzo + ($("#candele").checked ? st.n * CFG.prezzoCandele : 0);
+const usaGift = () => $("#gift-on").checked && $("#gift").value.replace(/\s+/g, "").length > 0;
+const totale = () => Math.max(0, lordo() - (usaGift() ? CFG.valoreGift : 0));
 function scontrino(){
   if (st.n > maxN()) st.n = maxN();
   $("#n").textContent = st.n; $("#meno").disabled = st.n <= 1; $("#piu").disabled = st.n >= maxN();
@@ -412,16 +429,20 @@ function scontrino(){
     ["Fascia", st.fascia || "—"],
     ...($("#candele").checked ? [["Candeline", `${st.n} × ${euro(CFG.prezzoCandele)}`]] : []),
     ...($("#dedica").value.trim() ? [["Dedica", "“" + $("#dedica").value.trim() + "”"]] : []),
-    ...(st.occ ? [["Occasione", st.occ.k]] : [])
+    ...(st.occ ? [["Occasione", st.occ.k]] : []),
+    ...(usaGift() ? [["Gift card", "− " + euro(Math.min(CFG.valoreGift, lordo()))]] : [])
   ];
   $("#righe").innerHTML = "";
   r.forEach(([a,b]) => { const d = document.createElement("div"); d.className = "riga"; const x = document.createElement("span"), y = document.createElement("span"); x.textContent = a; y.textContent = b; d.append(x,y); $("#righe").append(d); });
   $("#tot").textContent = euro(totale());
 }
+$("#gift-on").addEventListener("change", () => { $("#gift-box").hidden = !$("#gift-on").checked; $("#e-gift").textContent = ""; if ($("#gift-on").checked) $("#gift").focus(); scontrino(); });
+$("#gift").addEventListener("input", () => { $("#e-gift").textContent = ""; scontrino(); });
+if (location.hash === "#gift") { $("#gift-on").checked = true; $("#gift-box").hidden = false; setTimeout(() => $("#passo-gift").scrollIntoView({behavior:"smooth", block:"center"}), 400); }
 
 function valido(){
   let primo = null;
-  ["giorno","fascia","nome","tel","email","privacy"].forEach(k => $("#e-"+k).textContent = "");
+  ["giorno","fascia","nome","tel","email","privacy","gift"].forEach(k => $("#e-"+k).textContent = "");
   const no = (id, msg, el) => { $("#e-"+id).textContent = msg; primo = primo || el; };
   if (!st.giorno) no("giorno", "Scegli il giorno di ritiro.", $("#giorni"));
   if (!st.fascia || (st.giorno && !ok(st.giorno, st.fascia))) no("fascia", "Scegli una fascia di ritiro.", $("#fasce"));
@@ -429,6 +450,7 @@ function valido(){
   if (!/^\+?\d{8,15}$/.test($("#tel").value.replace(/[\s.\-\/()]/g, ""))) no("tel", "Controlla il numero (es. 333 123 4567).", $("#tel"));
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test($("#email").value.trim())) no("email", "Controlla l'email: lì ti arriva il riepilogo.", $("#email"));
   if (!$("#privacy").checked) no("privacy", "Serve la conferma per inviare il preordine.", $("#privacy"));
+  if ($("#gift-on").checked && !/^[A-Za-z0-9-]{6,48}$/.test($("#gift").value.replace(/\s+/g, ""))) no("gift", "Copia il codice della gift card (lo trovi sotto \"Codice\" nella gift card).", $("#gift"));
   if (primo) { primo.scrollIntoView({behavior:"smooth", block:"center"}); if (primo.focus) primo.focus({preventScroll:true}); }
   return !primo;
 }
@@ -448,13 +470,14 @@ $("#invia").addEventListener("click", async () => {
   const box = $("#errbox"); box.hidden = true;
   const p = { name: $("#nome").value.trim().replace(/\s+/g," "), phone: $("#tel").value.trim(), email: $("#email").value.trim(),
     qty: st.n, date: st.giorno, slot: st.fascia, notes: $("#note").value.trim(), candele: $("#candele").checked,
+    giftCode: $("#gift-on").checked ? $("#gift").value.replace(/\s+/g, "") : "",
     dedica: $("#dedica").value.trim(), occasione: st.occ ? st.occ.k : "", privacy: true, website: $("#website").value };
   st.invio = true; const b = $("#invia"); b.disabled = true; b.textContent = "Stiamo registrando il tuo ordine...";
   try {
     const d = await spedisci(p);
     if (d && d.ok) {
       $("#ok-cod").textContent = d.orderId;
-      $("#ok-testo").textContent = `${p.qty} Cinnamore${p.candele ? " con candeline" : ""} · ${etichetta(p.date)}, ${p.slot} · da pagare al ritiro ${euro(d.total)}`;
+      $("#ok-testo").textContent = `${p.qty} Cinnamore${p.candele ? " con candeline" : ""} · ${etichetta(p.date)}, ${p.slot} · ` + (d.total > 0 ? `da pagare al ritiro ${euro(d.total)}` : "non paghi nulla: al ritiro mostra la gift card");
       $("#ok-mail").textContent = d.demo ? "Anteprima: ordine simulato, nessuna mail inviata." : d.emailSent === false ? "La mail di riepilogo può tardare qualche minuto: intanto salva il codice." : `Riepilogo inviato a ${p.email}.`;
       $("#ok-wa").href = "https://wa.me/" + CFG.waNumero + "?text=" + encodeURIComponent(`Ciao ${CFG.locale}, ho il preordine Cinnamore ${d.orderId} e vorrei `);
       b.hidden = true; $("#inviato").hidden = false; $("#inviato").focus({preventScroll:true});
@@ -465,6 +488,7 @@ $("#invia").addEventListener("click", async () => {
       box.textContent = (d && d.error) || "Non siamo riusciti a registrare l'ordine. Riprova tra poco.";
       box.hidden = false;
       if (d && ["SOLD_OUT","NOT_ENOUGH","TOO_LATE","DATE_INVALID"].includes(d.code)) caricaDisp();
+      if (d && d.code === "GIFT_USED") { $("#e-gift").textContent = d.error; $("#passo-gift").scrollIntoView({behavior:"smooth", block:"center"}); }
     }
   } catch (e) {
     box.textContent = "La connessione si è interrotta e non sappiamo se l'ordine è arrivato. Controlla la tua email tra qualche minuto: se non trovi la conferma, riprova o scrivici su WhatsApp.";
